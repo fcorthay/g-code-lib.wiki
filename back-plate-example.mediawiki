@@ -1,0 +1,90 @@
+= Script =
+
+The python script to generate this example is <code>Examples/backPlate.py</code>.
+
+= Drilling parameters =
+
+The drilling parameters are provides in two arrays:
+* <code>machining_parameters</code> specifies the geometry of the movements
+* <code>displacement_speeds</code> specifies the speeds associated to the different kind of movements
+
+= Plate geometry =
+
+The geometry of the piece to be machined is provides as constants below the <code># geometry</code> comment.
+
+Obviously, this is the point of using <code>g-code-lib</code>:
+the dimensions of the the plate are easily adapted to design changes. 
+
+= Files =
+
+The <code>backPlate.py</code> script doesn't make use of command-line parameters.
+
+The location of the module has been done with the help of the <code>sys.path.append</code> statement.
+It has to be updated in the different projects using <code>g-code-lib</code>.
+A simple option is to create a link to the repository clone location in the same directory as the g-code generator script
+and give it a name such as <code>gCodeLib</code>.
+With this, the import can be done by:
+<pre>
+from gCodeLib import gcode_lib
+</pre>
+
+The g-code output file has the same location and name as the generator script,
+but ends with the <code>.gcode</code> extension.
+
+= G-codes =
+
+== Initialization ==
+
+The script starts with the <code>go_to_start</code> initialization function.
+This sets the origin of the milling.
+All other operations are done with relative movements and end with a <code>move_back_to_origin</code> function call.
+
+Also, the initialization lifts the milling cutter up of <code>displacement_height</code>.
+From this, the cutter moves at this height above the plate, moves down to the operations starting point,
+carries out the machining and moves back up to this height.
+
+== Board shape ==
+
+The code below the <code># back board shape</code> comment moves the drill tool over the plate
+in order to show the resulting plate's boundaries.
+
+There is no vertical movement to this code.
+The milling cutter remains at the displacement height.
+
+This part of the code shows the usage of the <code>move_fast</code> and <code>rectangle_gcode</code> functions.
+
+== Fixing holes ==
+
+The code below the <code># back board holes</code> comment shows the usage of the <code>build_hole_set</code> function.
+
+Indeed, it will have the milling cutter drill 4&nbsp;holes trough the board.
+
+== Slits and holes ==
+
+The code below the <code># back board connector cutouts</code> comment shows the usage
+of the <code>build_drawing_element</code> function.
+
+The first two occurrences are used to cut out slits using the <code>rectangle_gcode</code> function.
+The next occurrence, within a double <code>for</code> loop, is used to cut out 4&nbsp;holes
+using the <code>circle_gcode</code> function.
+
+The <code>build_drawing_element</code> function allows to machine a given shape in multiple passes and to a certain depth.
+This function repeats the same pattern at different depths and bases on the principle that the shape is closed.
+
+== Top cut-off ==
+
+The code below the <code># cut off back plate top end</code> comment shows the usage
+of the <code>build_slit_set</code> function.
+
+It is the special case of a set with a single slit.
+It serves to cut away the top of a plate which has the width of the room amplifier back plate
+but which is longer (in the Y axis).
+The <code>build_drawing_element</code> function has not been used here as a slit is not a closed path.
+
+== Preview ==
+
+The result can be viewed with [https://inkscape.org/ Inkscape].
+In a terminal window, navigate to the directory of the cloned repository and entre:
+<pre>
+Examples/backPlate.py && echo && ./gcodeToSvg.py Examples/backPlate.gcode
+</pre>
