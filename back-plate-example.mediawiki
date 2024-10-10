@@ -81,10 +81,21 @@ It serves to cut away the top of a plate which has the width of the room amplifi
 but which is longer (in the Y axis).
 The <code>build_drawing_element</code> function has not been used here as a slit is not a closed path.
 
-== Preview ==
+= Preview =
+
+Running the <code>Examples/backPlate.py</code> generates the file <code>Examples/backPlate.gcode</code>.
 
 The result can be viewed with [https://inkscape.org/ Inkscape].
-In a terminal window, navigate to the directory of the cloned repository and entre:
+In a terminal window, navigate to the directory of the cloned repository and enter:
 <pre>
 Examples/backPlate.py && echo && ./gcodeToSvg.py Examples/backPlate.gcode
 </pre>
+
+This in turn generates generates the file <code>Examples/backPlate.svg</code> shown below.
+<div align="center">
+  <img src="https://raw.githubusercontent.com/fcorthay/g-code-lib/main/Examples/backPlate.svg" />
+</div>
+Green lines show movements above the plate surface.
+Yellow graphics show cuttings at the surface.
+Different levels of gray show cuttings below the surface.
+All these are grouped in different layers which can be shown or hidden in Inkscape.
