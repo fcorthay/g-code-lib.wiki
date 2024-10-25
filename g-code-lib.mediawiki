@@ -24,7 +24,7 @@ The library provides the access to the following line types:
 
 = Polygons =
 
-Polygons are arrays of [x, y] coordinate vectors.
+Polygons are arrays of &#91;x, y&#93; coordinate vectors.
 The library provides the following functions regarding polygons:
 * <code>build_retangle(x_offset, y_offset, x_length, y_length)</code>
 * <code>build_regular_polygon(diameter, facet_nb=64)</code>
