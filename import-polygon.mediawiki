@@ -1,0 +1,12 @@
+Importing a polygon from a <code>.svg</code> file allows to create more complex shapes.
+
+= Inkscape =
+
+In [https://inkscape.org/ Inkscape], right-click the path and select <code>Object Properties</code>.
+In the <code>Object Properties</code> tab, provide a custom <code>ID</code> to the path (or note the default ID).
+
+Save the file.
+
+In order to verify, open the <code>.svg</code> file with a text editor and search for <code>id="theId"</code>,
+replacing <code>theId</code> with the provided one.
+It should be located within a <code><path ... /></code> statement
