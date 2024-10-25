@@ -1,0 +1,23 @@
+The python library, <code>gcode_lib</code>, allows to create a <code>.gcode</code> file
+whith the help of a function set.
+
+= Basic g-codes =
+
+The basic g-code functions allow to create <code>gcode</code> statements:
+* <code>set_units_to_millimeters()</code> : <code>G21</code>
+* <code>set_current_position_as_origin(set_x=True, set_y=True, set_z=False)</code> : <code>G92</code>
+* <code>select_tool(drill_diameter)</code> : <code>T</code>
+* <code>set_absolute_coordinates(absolute=True)</code> : <code>G90</code>
+* <code>set_relative_coordinates(relative=True)</code> : <code>G90</code>
+* <code>move_fast(dx=0, dy=0, dz=0, speed=0)</code> : <code>G0</code>
+* <code>move_steady(dx=0, dy=0, dz=0, speed=0)</code> : <code>G1</code>
+* <code>move_back_to_origin(move_x=True, move_y=True, move_z=False)</code>
+
+= Lines =
+
+The library provides the access to the following line types:
+* <code>line_gcode(delta_x, delta_y, speed=default_drill_displacement_speed)</code>
+* <code>rectangle_gcode(base, height, speed=default_drill_displacement_speed)</code>
+* <code>circle_gcode(diameter, facet_nb=64, start_angle=0, speed=default_drill_displacement_speed)</code>
+* <code>circle_arc_gcode(radius, facet_nb=64, start_angle=0, speed=default_drill_displacement_speed)</code>
+* <code>polygon_gcode(polygon, close_shape=True speed=default_drill_displacement_speed)</code>
