@@ -21,3 +21,27 @@ The library provides the access to the following line types:
 * <code>circle_gcode(diameter, facet_nb=64, start_angle=0, speed=default_drill_displacement_speed)</code>
 * <code>circle_arc_gcode(radius, facet_nb=64, start_angle=0, speed=default_drill_displacement_speed)</code>
 * <code>polygon_gcode(polygon, close_shape=True speed=default_drill_displacement_speed)</code>
+
+= Polygons =
+
+Polygons are arrays of [x, y] coordinate vectors.
+The library provides the following functions regarding polygons:
+* <code>build_retangle(x_offset, y_offset, x_length, y_length)</code>
+* <code>build_regular_polygon(diameter, facet_nb=64)</code>
+* <code>flip_vertical(polygon)</code>
+* <code>flip_horizontal(polygon)</code>
+* <code>offset_polygon(polygon, delta_x, delta_y)</code>
+* <code>scale_polygon(polygon, scale_x, scale_y=0)</code>
+* <code>rotate_polygon(polygon, angle)</code>
+* <code>find_hole_set(polygon, start_angle=0)</code>
+* <code>expand_polygon(polygon, distance)</code>
+* <code>are_in_row(x1, x, x2)</code>
+* <code>segment_polygon_intersection(segment, polygon)</code>
+
+= Sequences =
+
+The library provides the access to the following compound sequences:
+* <code>go_to_start(start_x=0, start_y=0, machining_parameters=default_machining_parameters, displacement_speeds=default_displacement_speeds, init_X_Carve = False)</code>
+* <code>build_drawing_element(drill_g_code, start_x=0, start_y=0, displacement_speeds=default_displacement_speeds, comment='')</code>
+* <code>build_hole_set(hole_set, displacement_speeds=default_displacement_speeds, comment='')</code>
+* <code>build_slit_set(start_x=0, start_y=0, dx=0, dy=0, x_spacing=0, y_spacing=0, slit_nb=1, displacement_speeds=default_displacement_speeds, comment='')</code>
