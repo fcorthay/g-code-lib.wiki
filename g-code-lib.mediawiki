@@ -40,8 +40,10 @@ The library provides the following functions regarding polygons:
 <ul>
 ; build_retangle(x_offset, y_offset, x_length, y_length)
 ; build_regular_polygon(diameter, facet_nb=64)
-; import_polygon(file_specification, polygon_id)
+; import_polygon(file_specification, polygon_id, close_path=False)
 : [[import polygon|imports a polygon]] from a <code>.svg</code> file <i>(under construction)</i>
+; extract_offset(polygon, close_shape=True)
+: returns the offset apart from the polygon in order to allow to first move to the location and then repeatedly drill the rest of the shape
 ; flip_vertical(polygon)
 ; flip_horizontal(polygon)
 ; offset_polygon(polygon, delta_x, delta_y)
@@ -58,11 +60,11 @@ The library provides the following functions regarding polygons:
 
 The library provides the access to the following compound sequences:
 <ul>
-; go_to_start(start_x=0, start_y=0, machining_parameters=default_machining_parameters, displacement_speeds=default_displacement_speeds, init_X_Carve = False)
+; go_to_start(start_x=0, start_y=0, machining_parameters=default_machining_parameters, init_X_Carve = False)
 : initialization sequence, also changes the gain for the z-axix movement on the X-Carve CNC
-; build_drawing_element(drill_g_code, start_x=0, start_y=0, displacement_speeds=default_displacement_speeds, comment=&apos;&apos;)
+; build_drawing_element(drill_g_code, start_x=0, start_y=0, machining_parameters=default_machining_parameters, comment=&apos;&apos;)
 : repeatedly drills <code>drill_g_code</code> at different depths (the g-code should be a closed shape)
-; build_hole_set(hole_set, displacement_speeds=default_displacement_speeds, comment=&apos;&apos;)
-; build_slit_set(start_x=0, start_y=0, dx=0, dy=0, x_spacing=0, y_spacing=0, slit_nb=1, displacement_speeds=default_displacement_speeds, comment=&apos;&apos;)
+; build_hole_set(hole_set, machining_parameters=default_machining_parameters, comment=&apos;&apos;)
+; build_slit_set(start_x=0, start_y=0, dx=0, dy=0, x_spacing=0, y_spacing=0, slit_nb=1, machining_parameters=default_machining_parameters, comment=&apos;&apos;)
 : drills a set of slits which will have the width of the drilling tool
 </ul>
