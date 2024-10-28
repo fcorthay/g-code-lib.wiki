@@ -41,7 +41,9 @@ The library provides the following functions regarding polygons:
 ; build_retangle(x_offset, y_offset, x_length, y_length)
 ; build_regular_polygon(diameter, facet_nb=64)
 ; import_polygon(file_specification, polygon_id, close_path=False)
-: [[import polygon|imports a polygon]] from a <code>.svg</code> file <i>(under construction)</i>
+: [[import polygon|imports a polygon]] from a <code>.svg</code> file
+; min_max(polygon)
+: returns the min and max coordinate values of a polygon, which provides a bounding box
 ; extract_offset(polygon, close_shape=True)
 : returns the offset apart from the polygon in order to allow to first move to the location and then repeatedly drill the rest of the shape
 ; flip_vertical(polygon)
@@ -50,10 +52,12 @@ The library provides the following functions regarding polygons:
 ; scale_polygon(polygon, scale_x, scale_y=0)
 : <code>scale_y=0</code> means the the same scaling is to be applied in both dimensions
 ; rotate_polygon(polygon, angle)
-; find_hole_set(polygon, start_angle=0)
 ; expand_polygon(polygon, distance)
+; find_hole_set(polygon, start_angle=0)
+: build a set of coordinates where the drill's diameter doesn't allow to strictly follow the polygon because of inner angles. These locations can be bored before drilling the polygon
 ; are_in_row(x1, x, x2)
 ; segment_polygon_intersection(segment, polygon)
+: foreseen for pocketing a polygon
 </ul>
 
 = Sequences =
