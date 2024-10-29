@@ -9,4 +9,11 @@ Save the file.
 
 In order to verify, open the <code>.svg</code> file with a text editor and search for <code>id="theId"</code>,
 replacing <code>theId</code> with the provided one.
-It should be located within a <code><path ... /></code> statement
+It should be located within a <code><path [...] /></code> statement.
+
+= Python =
+
+The python <code>Examples/importPolygons.py</code> shows how to import the polygons named <code>gear</code> and <code>star</code>
+from the [https://fablabsion.ch/ Sion Fablab] <code>logo.svg</code>.
+As the the [https://developer.mozilla.org/en-US/docs/Web/SVG SVG] y-coordinates point downwards,
+the imported polygon has been flipped vertical after import.
