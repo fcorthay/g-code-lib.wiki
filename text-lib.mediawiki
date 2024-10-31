@@ -1,0 +1,13 @@
+= Library =
+
+The [https://github.com/fcorthay/g-code-lib/blob/main/text_lib.py text_lib.py] library provides the ability to drill text
+using a single milling pass.
+
+For more complex text engraving, one could refer to
+the [https://github.com/LinuxCNC/simple-gcode-generators/tree/master/engrave engrave] application.
+
+:<em> <code>text_lib.py</code> is still under construction </em>
+
+= Example =
+
+The python script <code>Examples/text.py</code> shows how to use the <code>text_lib.py</code> library.
