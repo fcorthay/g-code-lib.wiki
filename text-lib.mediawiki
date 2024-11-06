@@ -6,8 +6,13 @@ using a single milling pass.
 For more complex text engraving, one could refer to
 the [https://github.com/LinuxCNC/simple-gcode-generators/tree/master/engrave engrave] application.
 
-:<em> <code>text_lib.py</code> is still under construction </em>
-
 = Example =
 
 The python script <code>Examples/text.py</code> shows how to use the <code>text_lib.py</code> library.
+Some parameters are coded in the first lines of the script.
+
+The default machining code shows the following drill sequence:
+<img src="https://raw.githubusercontent.com/fcorthay/g-code-lib/main/Examples/text-rounded.svg" />
+
+Commenting-out the line with <code>text-rounded.txt</code> shows the following:
+<img src="https://raw.githubusercontent.com/fcorthay/g-code-lib/main/Examples/text-squared.svg" />
