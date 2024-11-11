@@ -5,7 +5,29 @@ representation of the codes.
 
 The command line arguments are presented with the <code>-h</code> argument (adapt the path):
 <pre>
-path/to/gcodeToSvg.py -h
+G_CODE_LIB_DIR=~/Documents/GitHub/g-code-lib
+$G_CODE_LIB_DIR/gcodeToSvg.py -h
 </pre>
+
+== Page width and height ==
+
+The <code>-x</code> and <code>-y</code> arguments allow to specify the page size.
+They can be used to show the dimensions of the plate in which the milling is going to happen.
+<pre>
+G_CODE_LIB_DIR=~/Documents/GitHub/g-code-lib
+$G_CODE_LIB_DIR/Examples/backPlate.py
+$G_CODE_LIB_DIR/gcodeToSvg.py -x 210 -y 80 -v $G_CODE_LIB_DIR/Examples/backPlate.gcode
+</pre>
+
+== Board thickness ==
+
+The <code>-t</code> argument allows to specify the board thickness.
+The passes height/depth are displayed as follows:
+* movements over the height of 0 are grouped in the layer <code>displacements</code> and shown as green lines
+* movements at height 0 are grouped in the layer <code>depth_0</code> and shown as yellow lines
+* movements under height 0 are grouped in different layers, one per depth, and shown as grey lines
+
+The gray shades of the line provide an information about the depth of a pass.
+They vary from white to black, the latter corresponding to the  board's thickness.
 
 = SVG display update =
