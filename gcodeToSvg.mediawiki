@@ -1,0 +1,11 @@
+The <code>gcodeToSvg.py</code> script reads a <code>.gcode</code> file and creates a <code>.svg</code>
+representation of the codes.
+
+= Command line arguments =
+
+The command line arguments are presented with the <code>-h</code> argument (adapt the path):
+<pre>
+path/to/gcodeToSvg.py -h
+</pre>
+
+= SVG display update =
