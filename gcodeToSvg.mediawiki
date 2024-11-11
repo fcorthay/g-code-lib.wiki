@@ -13,6 +13,8 @@ $G_CODE_LIB_DIR/gcodeToSvg.py -h
 
 The <code>-x</code> and <code>-y</code> arguments allow to specify the page size.
 They can be used to show the dimensions of the plate in which the milling is going to happen.
+
+Here an example :
 <pre>
 G_CODE_LIB_DIR=~/Documents/GitHub/g-code-lib
 $G_CODE_LIB_DIR/Examples/backPlate.py
@@ -30,4 +32,37 @@ The passes height/depth are displayed as follows:
 The gray shades of the line provide an information about the depth of a pass.
 They vary from white to black, the latter corresponding to the  board's thickness.
 
+Here an example :
+<pre>
+G_CODE_LIB_DIR=~/Documents/GitHub/g-code-lib
+$G_CODE_LIB_DIR/Examples/backPlate.py
+$G_CODE_LIB_DIR/gcodeToSvg.py -t 6 -v $G_CODE_LIB_DIR/Examples/backPlate.gcode
+</pre>
+
+== Drill diameter ==
+
+Lines are drawn to the drill diameter.
+
+The <code>-d</code> argument specifies the drill diameter at start.
+Any g-code of the form <code>Tn</code>, where <i>n</i> is a number changes the drill diameter.
+
 = SVG display update =
+
+The x11 automation tool [https://github.com/jordansissel/xdotool xdotool] allows to simulate keyboard input and mouse activity.
+I use it to refresh the SVG display once the file has been changed.
+
+For this, I have [https://wiki.inkscape.org/wiki/Customizing_Inkscape customized Inkscape] and added the stroke <code>Ctrl+Alt+R</code> for <code>FileRevert</code>.
+
+With this, the following code snippet allows to update the display within Inkscape
+from the bash script which runs the g-code and SVG generation :
+<pre>
+windowId=`xdotool search --name $plate`
+if [ -n "$windowId" ] ; then
+  windowId=`echo $windowId | cut -d ' ' -f 1`
+  xdotool windowfocus $windowId
+  xdotool key ctrl+alt+r
+  sleep 1
+  xdotool key Tab
+  xdotool key Return
+fi
+</pre>
